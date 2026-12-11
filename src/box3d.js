@@ -166,7 +166,7 @@
       context.drawImage(tint, 512 - w / 2, 192 - h / 2, w, h);
       texture.needsUpdate = true;
     };
-    mark.src = '/images/saura-wordmark.png';
+    mark.src = 'images/saura-wordmark.png';
     return texture;
   };
 

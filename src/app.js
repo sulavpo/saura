@@ -1,7 +1,7 @@
 const products = [
-  { id:'pearl-petal-bracelet', name:'Pearl Petal Bracelet', category:'everyday', label:'SAURA original', position:'58% 18%', size:'165%', image:'/images/pearl-accessories.jpg', case:false, description:'A luminous pearl bracelet styled with SAURA’s ivory lace accessories.' },
-  { id:'ivory-pearl-bow', name:'Ivory Pearl Bow', category:'new', label:'New accessory', position:'0% 0%', size:'200% 300%', image:'/images/pearl-bow.jpg', case:false, description:'An ivory lace hair bow edged with softly luminous pearl details.' },
-  { id:'woven-heart-studs', name:'Woven Heart Studs', category:'everyday', label:'New', position:'0% 0%', size:'200% 300%', image:'/images/heart-studs.jpg', case:true, description:'Small heart-shaped studs with a tactile woven-metal surface.' },
+  { id:'pearl-petal-bracelet', name:'Pearl Petal Bracelet', category:'everyday', label:'SAURA original', position:'58% 18%', size:'165%', image:'images/pearl-accessories.jpg', case:false, description:'A luminous pearl bracelet styled with SAURA’s ivory lace accessories.' },
+  { id:'ivory-pearl-bow', name:'Ivory Pearl Bow', category:'new', label:'New accessory', position:'0% 0%', size:'200% 300%', image:'images/pearl-bow.jpg', case:false, description:'An ivory lace hair bow edged with softly luminous pearl details.' },
+  { id:'woven-heart-studs', name:'Woven Heart Studs', category:'everyday', label:'New', position:'0% 0%', size:'200% 300%', image:'images/heart-studs.jpg', case:true, description:'Small heart-shaped studs with a tactile woven-metal surface.' },
   { id:'surya-jhumka', name:'Surya Jhumka', category:'jhumkas', label:'Best seller', position:'0% 0%', description:'A generous oxidized-silver jhumka silhouette with a floral top and delicate bell details.' },
   { id:'tide-drop', name:'Tide Sculpted Drop', category:'statement', label:'New', position:'50% 0%', description:'A fluid, contemporary ethnic drop with a deep garnet-toned accent.' },
   { id:'gulmohar', name:'Gulmohar Chandbali', category:'statement', label:'Statement', position:'100% 0%', description:'A colourful stone-set crescent silhouette made for vivid celebrations.' },
@@ -23,7 +23,7 @@ const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const clamp = (v,min=0,max=1) => Math.max(min,Math.min(max,v));
 const range = (v,a,b) => clamp((v-a)/(b-a));
-const imageStyle = p => `background-image:url('${p.image||'/images/saura-earrings-editorial.png'}');background-position:${p.position};background-size:${p.size||'300% 200%'}`;
+const imageStyle = p => `background-image:url('${p.image||'images/saura-earrings-editorial.png'}');background-position:${p.position};background-size:${p.size||'300% 200%'}`;
 const heart = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.7a5.2 5.2 0 0 0-7.4 0L12 6.1l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8.9a5.2 5.2 0 0 0 0-7.4Z"/></svg>`;
 
 function productCard(p, rail=false){
@@ -273,7 +273,7 @@ const dismissPreloader=()=>{
 };
 // Real preload: every image on the page + fonts + the WebGL case feed one progress value.
 const preload=(()=>{
-  const urls=[...new Set([...document.querySelectorAll('img')].map(i=>i.getAttribute('src')).concat(['/images/saura-wordmark.png','/images/saura-character-neutral.png','/images/saura-character-smile.png']))];
+  const urls=[...new Set([...document.querySelectorAll('img')].map(i=>i.getAttribute('src')).concat(['images/saura-wordmark.png','images/saura-character-neutral.png','images/saura-character-smile.png']))];
   const parts={imgs:0,fonts:0,box:0,load:0};
   let shown=0,done=false,start=performance.now();
   const total=()=>parts.imgs*.45+parts.fonts*.1+parts.box*.35+parts.load*.1;
