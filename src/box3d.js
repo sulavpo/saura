@@ -486,8 +486,8 @@
     renderer.setSize(width, height, false);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     camera.aspect = width / height;
-    camera.fov = width < 650 ? 48 : 40;
-    camera.position.set(0, 1.35, width < 650 ? 11.2 : 10.6);
+    camera.fov = window.innerWidth < 650 ? 48 : 40;
+    camera.position.set(0, 1.35, window.innerWidth < 650 ? 11.2 : 10.6);
     camera.updateProjectionMatrix();
   };
 
@@ -501,7 +501,7 @@
     const dropProgress = introStartedAt ? clamp(introSeconds / 1.25) : 0;
     const introEase = easeOutCubic(dropProgress);
     const dropOffset = (1 - introEase) * 4.6;
-    const scrollTurn = THREE.MathUtils.lerp(-0.24, -0.18, smooth(currentProgress));
+    const scrollTurn = window.innerWidth < 700 ? -0.3 : THREE.MathUtils.lerp(-0.24, -0.18, smooth(currentProgress));
     const introTurn = THREE.MathUtils.lerp(-0.31, 0, introEase);
     const scrollPitch = THREE.MathUtils.lerp(0.22, 0.08, smooth(currentProgress));
     const settledScale = window.innerWidth < 650 ? 0.68 : 1;
@@ -518,7 +518,7 @@
     const platformReveal = smooth(clamp((currentProgress - 0.08) / 0.18));
     if (platformGroup) {
       platformGroup.visible = platformReveal > 0.005;
-      platformGroup.scale.setScalar(THREE.MathUtils.lerp(0.9, 1, platformReveal));
+      platformGroup.scale.setScalar(THREE.MathUtils.lerp(0.9, 1, platformReveal) * (window.innerWidth < 700 ? 0.6 : 1));
       platformGroup.position.y = THREE.MathUtils.lerp(-0.84, -0.77, platformReveal);
       platformMaterials.forEach(material => { material.opacity = material.userData.baseOpacity * platformReveal; });
     }

@@ -337,7 +337,7 @@ body.is-loading .box3d-stage{opacity:0}
 @keyframes model-breathe{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-2px,0) scale(1.004)}}
 @keyframes earring-settle{0%{opacity:0;transform:translate(-50%,-60%) scale(.72) rotate(-7deg)}42%{opacity:1;transform:translate(-50%,-48%) scale(1.04) rotate(3deg)}72%{transform:translate(-50%,-51%) scale(.99) rotate(-1.5deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
 @media(max-width:900px){.tryon-panel{left:.25rem;top:14%;width:min(38vw,350px)}.model-avatar .model-earring{width:6.2%;--h:9.5%}}
-@media(max-width:600px){.tryon-panel{left:-.75rem;top:18%;width:48vw}.model-avatar .model-earring{width:7.1%;--h:10.5%}}
+@media(max-width:600px){.tryon-panel{left:-.75rem;top:22%;width:48vw}.model-avatar .model-earring{width:7.1%;--h:10.5%}}
 @media(prefers-reduced-motion:reduce){.model-avatar{animation:none}.model-frame .model-earring.settling{animation:none}}
 
 /* Cutout model: only the woman, with no frame, glow or vignette behind her. */
@@ -356,6 +356,7 @@ body.is-loading .box3d-stage{opacity:0}
 .pair-nav:hover{background:#d6b77a;border-color:#d6b77a;color:#281021}
 .pair-nav.show:active{transform:translateY(-50%) scale(.92)}
 .pair-nav:focus-visible{outline:2px solid #d6b77a;outline-offset:3px}
-@media(max-width:699px){.pair-nav{top:auto;bottom:15%;left:calc(72vw - 3.1rem);width:2.6rem;height:2.6rem;font-size:1.5rem;transform:scale(.88)}.pair-next{left:calc(72vw + .5rem)}.pair-nav.show{transform:none}.pair-nav.show:active{transform:scale(.92)}}
+.pick-hint{position:absolute;z-index:8;top:22vh;left:70vw;margin:0;white-space:nowrap;font:400 clamp(1.6rem,2.4vw,2.6rem)/1 var(--serif);letter-spacing:-.02em;color:var(--ivory);text-shadow:0 2px 18px rgba(20,6,16,.6);opacity:0;pointer-events:none;transform:translate(-50%,-50%) translateY(10px);transition:.4s}.pick-hint em{color:#c9ac76;font-style:italic}.pick-hint.show{opacity:1;transform:translate(-50%,-50%)}body:has(.has-selection) .pick-hint{opacity:0}
+@media(max-width:699px){.box3d-stage{inset:0 -50%!important}.scene-meta{display:none}.tryon-panel{left:0;right:auto;top:60px;bottom:auto;width:100vw;z-index:2}.model-frame{width:100%;aspect-ratio:auto;height:calc(100svh - 60px)!important;max-height:none;border:0}.model-frame:before,.model-frame:after{display:none}.model-avatar{inset:auto;left:25vw;bottom:35svh;width:82vw;height:109.33vw}.model-avatar>.model-character{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.pick-hint{top:calc(60px + 2rem);left:50%;font-size:1.6rem}.pair-nav{top:auto;bottom:1.6rem;left:calc(63% - 3.2rem);width:2.6rem;height:2.6rem;font-size:1.5rem;transform:scale(.88)}.pair-next{left:calc(63% + .6rem)}.pair-nav.show{transform:none}.pair-nav.show:active{transform:scale(.92)}}
 @media(prefers-reduced-motion:reduce){.model-frame .model-earring.settling:after{animation:none}}
 

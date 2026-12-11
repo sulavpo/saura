@@ -83,7 +83,6 @@ function selectTryOn(id,variant=0){
   modelFrame.setAttribute('aria-label',`${product.name} previewed on the SAURA virtual model`);
   $('#tryonName').textContent=product.name;$('#tryonDescription').textContent=product.description;
   $('#tryonAdd').dataset.add=id;$('#tryonDetails').dataset.view=id;
-  toast(`${product.name} is now on the model`);
 }
 let caseOpen=false;
 function clearTryOn(){
@@ -112,10 +111,12 @@ function updateCase(){
   const heroReveal=range(p,.075,.16)*(1-range(p,.28,.4));
   const openingExit=range(p,.025,.18);
   const metaEntrance=range(p,.17,.26);
-  const caseShift=boxShiftEase*(mobile?0:20);
-  const caseScale=1;
+  // Phones: half face on the left facing the big box on the right.
+  const caseScale=mobile?1+boxShiftEase*.115:1;
+  const caseShift=boxShiftEase*(mobile?6:20);
+  const caseLift=mobile?boxShiftEase*15:0;
   $('#caseStage').style.opacity='1';
-  $('#caseStage').style.transform=`translate3d(${caseShift}%,0,0) scale(${caseScale})`;
+  $('#caseStage').style.transform=`translate3d(${caseShift}%,${caseLift}%,0) scale(${caseScale})`;
   $('#caseOpeningCopy').style.opacity=String(1-openingExit);
   $('#caseOpeningCopy').style.transform=`translateY(${-24*openingExit}px)`;
   $('#heroCopy').style.opacity=String(heroReveal);
@@ -125,7 +126,7 @@ function updateCase(){
   $('#tryonPanel').style.opacity=String(modelEntrance);
   $('#tryonPanel').style.transform=`translate3d(${(1-modelEntrance)*-12}%,${(1-modelEntrance)*3}%,0)`;
   $('#tryonPanel').style.pointerEvents=modelEntrance>.72?'auto':'none';
-  $$('.pair-nav').forEach(b=>b.classList.toggle('show',modelEntrance>.72));
+  $$('.pair-nav,.pick-hint').forEach(b=>b.classList.toggle('show',modelEntrance>.72));
   if(p>=.45)caseOpen=true;else if(caseOpen){caseOpen=false;clearTryOn()}
   const lid=range(p,.03,.24);
   const t1=range(p,.2,.44),t2=range(p,.4,.67),t3=range(p,.62,.88);
