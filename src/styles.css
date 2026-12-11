@@ -366,3 +366,5 @@ body.is-loading .box3d-stage{opacity:0}
 /* Mobile: nav as a right-side drawer */
 @media(max-width:900px){.main-nav{left:auto;right:0;width:min(84vw,380px);height:100dvh;align-items:flex-start;justify-content:flex-start;gap:1.6rem;padding:7rem 2.2rem 2rem;transform:translateX(105%);box-shadow:-25px 0 80px rgba(20,6,9,.45)}.site-header.menu-open{backdrop-filter:none}.site-header.menu-open:before{content:"";position:fixed;inset:0;background:rgba(35,17,19,.6)}.main-nav.open~.nav-actions{left:calc(100% - min(84vw,380px) + 2.2rem);transform:none}.menu-toggle span{transition:transform .3s}.menu-open .menu-toggle span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .menu-toggle span:last-child{transform:translateY(-3.5px) rotate(-45deg)}}
 .drawer:not(.open),.search-panel:not(.open){box-shadow:none}
+/* Desktop: underline the active tab */
+@media(min-width:901px){body[data-page=top] .main-nav a[href="#top"]:after,body[data-page=collection] .main-nav a[href="#collection"]:after,body[data-page=bestsellers] .main-nav a[href="#bestsellers"]:after,body[data-page=story] .main-nav a[href="#story"]:after{right:0}}

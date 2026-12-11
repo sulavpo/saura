@@ -97,10 +97,10 @@ const stages=[['01','The beginning'],['02','A quiet reveal'],['03','First impres
 let lastStage=-1;
 let tilt={x:0,y:0},tiltTarget={x:0,y:0};
 let caseOnScreen=true;
-new IntersectionObserver(([e])=>caseOnScreen=e.isIntersecting).observe($('#caseScroll'));
+new IntersectionObserver(es=>caseOnScreen=es[es.length-1].isIntersecting).observe($('#caseScroll'));
 function updateCase(){
-  if(!caseOnScreen)return requestAnimationFrame(updateCase);
   const el=$('#caseScroll');
+  if(!caseOnScreen||!el.offsetHeight)return requestAnimationFrame(updateCase);
   const max=el.offsetHeight-innerHeight;
   const progress=clamp(-el.getBoundingClientRect().top/max);
   const reduced=!state.motion;
@@ -126,6 +126,8 @@ function updateCase(){
   $('#heroCopy').style.transform=`translate3d(${(1-heroReveal)*-16}px,${(1-heroReveal)*12}px,0)`;
   $('.scene-meta').style.opacity=String(metaEntrance);
   $('.scene-meta').style.transform=`translateY(${(1-metaEntrance)*18}px)`;
+  // Desktop: nothing below the last step, so drop the scroll cue.
+  $('.scene-meta>p').style.opacity=String(innerWidth>900?1-range(p,.9,.97):1);
   $('#tryonPanel').style.opacity=String(modelEntrance);
   $('#tryonPanel').style.transform=`translate3d(${(1-modelEntrance)*-12}%,${(1-modelEntrance)*3}%,0)`;
   $('#tryonPanel').style.pointerEvents=modelEntrance>.72?'auto':'none';
@@ -248,7 +250,9 @@ $('#siteHeader').addEventListener('click',e=>{if(e.target===e.currentTarget)setM
 const desk=matchMedia('(min-width:901px)');
 const showView=id=>{const t=document.getElementById(id),v=t&&t.closest('main>section')?.dataset.page||'top';$$('main>section').forEach(x=>x.classList.toggle('view-on',x.dataset.page===v));document.body.dataset.page=v;return t};
 showView(location.hash.slice(1));
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),id=a?.getAttribute('href').slice(1);if(!id||!desk.matches)return;e.preventDefault();const t=showView(id);if(id==='top'||!t)scrollTo({top:0,behavior:'instant'});else t.scrollIntoView({behavior:'instant'});dispatchEvent(new Event('scroll'))});
+let homeY=0; // Home resumes where the visitor left the box
+
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),id=a?.getAttribute('href').slice(1);if(!id||!desk.matches)return;e.preventDefault();const wasHome=document.body.dataset.page==='top';if(wasHome)homeY=scrollY;const t=showView(id);if(id==='top'||!t)scrollTo({top:wasHome?0:homeY,behavior:'instant'});else t.scrollIntoView({behavior:'instant'});dispatchEvent(new Event('scroll'))});
 $('#motionToggle').addEventListener('click',e=>{state.motion=!state.motion;e.currentTarget.classList.toggle('off',!state.motion);e.currentTarget.setAttribute('aria-pressed',String(!state.motion));$('span',e.currentTarget).textContent=state.motion?'Motion on':'Motion reduced'});
 addEventListener('saura-earring-selected',e=>selectTryOn(e.detail.id,e.detail.variant));
 $('#prevPair').addEventListener('click',()=>window.SauraBox3D?.page(-1));

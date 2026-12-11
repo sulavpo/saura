@@ -491,8 +491,10 @@
     camera.updateProjectionMatrix();
   };
 
+  let onScreen = true;
   const render = () => {
     const delta = Math.min(clock.getDelta(), 0.04);
+    if (!onScreen) return; // below the hero the GPU rests
     currentProgress += (targetProgress - currentProgress) * Math.min(1, delta * 8.5);
     updateKinematics(currentProgress);
     orbit.x += (orbitTarget.x - orbit.x) * Math.min(1, delta * 7);
@@ -647,8 +649,8 @@
       attachPointerControls();
       resize();
       new ResizeObserver(resize).observe(host);
-      // Render only while the case is on screen; below the hero the GPU rests.
-      new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? render : null)).observe(host);
+      renderer.setAnimationLoop(render);
+      new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }).observe(host);
       document.documentElement.classList.add('webgl-box-ready');
       window.dispatchEvent(new CustomEvent('saura-box-ready'));
     } catch (error) {
