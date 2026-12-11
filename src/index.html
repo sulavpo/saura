@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a1226">
+  <meta name="description" content="SAURA — jewellery made for the details you remember.">
+  <title>SAURA — Every Detail Tells a Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&amp;family=Cormorant:ital,wght@0,400;0,500;0,600;1,400&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#collection">Skip to collection</a>
+  <div class="site-preloader" id="sitePreloader" aria-live="polite">
+    <div class="preloader-mark">
+      <svg class="preloader-crest" viewBox="0 0 160 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="preloaderGoldCenter" x1="80" y1="10" x2="80" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#fce4a6"/><stop offset=".55" stop-color="#dda94b"/><stop offset="1" stop-color="#9e6b1e"/></linearGradient>
+          <linearGradient id="preloaderGoldSide" x1="20" y1="35" x2="140" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#f6d58e"/><stop offset="1" stop-color="#a87424"/></linearGradient>
+        </defs>
+        <path d="M80 12C63 36 58 68 80 104C102 68 97 36 80 12Z" fill="url(#preloaderGoldCenter)"/>
+        <path d="M22 44C32 76 54 96 77 104C68 74 49 52 22 44Z" fill="url(#preloaderGoldSide)"/>
+        <path d="M138 44C128 76 106 96 83 104C92 74 111 52 138 44Z" fill="url(#preloaderGoldSide)"/>
+      </svg>
+      <img src="/images/saura-wordmark.png" alt="SAURA"><i></i><small>JEWELLERY &amp; OBJECTS</small>
+    </div>
+    <div class="pl-meter" aria-hidden="true"><span class="pl-count" id="plCount">00</span><span class="pl-bar"><b id="plBar"></b></span><span class="pl-note" id="plNote">Preparing your private viewing</span></div>
+  </div>
+  <div class="announcement" id="announcement"><span>THE SAURA GIFT EDIT</span><i></i><span>PEARLS, BOWS &amp; LITTLE TREASURES</span><i></i><span>SCROLL TO OPEN THE CASE</span></div>
+  <header class="site-header" id="siteHeader">
+    <a class="wordmark" href="#top" aria-label="SAURA home">SAURA</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#top">Home</a><a href="#collection">Collections</a><a href="#bestsellers">Best Sellers</a><a href="#story">Our Story</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" data-open="search" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8"/><path d="m16 16 4 4"/></svg><span>Search</span></button>
+      <button class="icon-button" data-open="wishlist" aria-label="Wishlist"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.7a5.2 5.2 0 0 0-7.4 0L12 6.1l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8.9a5.2 5.2 0 0 0 0-7.4Z"/></svg><span class="count" id="wishCount">0</span></button>
+      <button class="icon-button" data-open="cart" aria-label="Shopping bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="case-scroll" id="caseScroll" aria-labelledby="heroTitle">
+      <div class="case-sticky">
+        <h1 class="sr-only" id="heroTitle">The SAURA interactive jewellery case</h1>
+        <div class="hero-copy" id="heroCopy"><p class="eyebrow">Jewellery for moments that matter</p><p class="hero-h" aria-hidden="true">Every Detail<em>Tells a Story.</em></p><p class="hero-sub">Discover jewellery that makes every moment special.</p></div>
+        <div class="case-opening-copy" id="caseOpeningCopy">
+          <p>The gift edit · 2026</p>
+          <span>Scroll to open</span>
+        </div>
+
+        <div class="tryon-panel" id="tryonPanel">
+          <div class="model-frame" id="modelDrop" aria-label="Drop an earring here to preview it on the model">
+            <div class="model-avatar">
+              <img class="model-character model-character-neutral" src="/images/saura-character-neutral.png" alt="SAURA virtual model ready to preview earrings">
+              <img class="model-character model-character-smile" src="/images/saura-character-smile.png" alt="" aria-hidden="true">
+              <div class="model-earring model-earring-left jewel jewel-0" data-model-earring aria-hidden="true"><span class="ear ear-left"><i></i><b></b></span></div>
+              <div class="model-earring model-earring-right jewel jewel-0" data-model-earring aria-hidden="true"><span class="ear ear-left"><i></i><b></b></span></div>
+            </div>
+            <div class="drop-message"><span>+</span> Drop earrings to try on</div>
+          </div>
+          <div class="tryon-copy">
+            <p class="eyebrow">Live styling</p>
+            <h2 id="tryonName">Surya Jhumka</h2>
+            <p id="tryonDescription">Tap or drag a pair from the open case to see it worn.</p>
+            <div><button class="tryon-add" id="tryonAdd" data-add="surya-jhumka">Add selected pair</button><button class="tryon-details" id="tryonDetails" data-view="surya-jhumka">View details ↗</button></div>
+          </div>
+        </div>
+
+        <button class="pair-nav pair-prev" id="prevPair" aria-label="Previous earring set">‹</button>
+        <button class="pair-nav pair-next" id="nextPair" aria-label="Next earring set">›</button>
+
+        <div class="case-stage" id="caseStage" aria-label="An interactive jewellery case that opens as you scroll">
+          <div class="case-glow"></div>
+          <div class="box3d-stage" id="box3dStage" aria-label="Interactive 3D SAURA four-tier jewellery box. Drag to rotate and select an earring pair.">
+            <div class="box3d-loading"><i></i><span>Preparing the velvet case</span></div>
+          </div>
+          <div class="jewellery-case" id="jewelleryCase">
+            <div class="case-lid" id="caseLid">
+              <div class="lid-outside"><span>SAURA</span><small>JEWELLERY &amp; OBJECTS</small><div class="case-straps" aria-hidden="true"><i></i><i></i></div></div>
+              <div class="lid-inside"><span class="lid-monogram">SAURA</span><span class="lid-line"></span><small>EVERY DETAIL TELLS A STORY</small></div>
+            </div>
+            <div class="case-base">
+              <div class="base-edge front"></div><div class="base-edge left"></div><div class="base-edge right"></div>
+              <div class="tray fixed-tray" data-tray="0"></div>
+            </div>
+            <div class="fold-tray tray-one" data-tray-index="1"><div class="tray" data-tray="1"></div></div>
+            <div class="fold-tray tray-two" data-tray-index="2"><div class="tray" data-tray="2"></div></div>
+            <div class="fold-tray tray-three" data-tray-index="3"><div class="tray" data-tray="3"></div></div>
+          </div>
+        </div>
+
+        <div class="scene-meta">
+          <div><span id="stageNumber">01</span><small id="stageLabel">The beginning</small></div>
+          <div class="progress-track"><span id="progressFill"></span></div>
+          <p>Scroll to discover <span>↓</span></p>
+        </div>
+        <button class="sound-note" id="motionToggle" type="button" aria-pressed="false"><i></i><span>Motion on</span></button>
+      </div>
+    </section>
+
+    <section class="collection section-pad" id="collection">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Curated for you</p><h2>Explore the Collection</h2></div>
+        <p>Small objects, singular moods. Pieces chosen to live with you—and become part of your story.</p>
+      </div>
+      <div class="filter-row reveal" role="tablist" aria-label="Product categories">
+        <button class="filter active" data-filter="all" role="tab" aria-selected="true">All pieces</button>
+        <button class="filter" data-filter="jhumkas" role="tab">Jhumkas</button>
+        <button class="filter" data-filter="oxidized" role="tab">Oxidized</button>
+        <button class="filter" data-filter="statement" role="tab">Statement</button>
+        <button class="filter" data-filter="everyday" role="tab">Everyday</button>
+        <button class="filter" data-filter="new" role="tab">New arrivals</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="story-image reveal" aria-label="A close view of SAURA earrings"><div class="story-seal">S</div><p>Objects of<br>affection</p></div>
+      <div class="story-copy reveal">
+        <p class="eyebrow">Our story</p><h2>A Little Beauty<br>in Every Detail.</h2>
+        <p>SAURA is a jewellery and accessories house drawn to the expressive power of small things. We collect pieces that can transform the everyday—a silver curve, a flash of colour, a soft chime when you move.</p>
+        <a class="text-link" href="#newsletter">Discover our world <span>↗</span></a>
+        <div class="story-note"><span>01</span><p>Chosen with intention.<br>Worn with feeling.</p></div>
+      </div>
+    </section>
+
+    <section class="bestsellers section-pad" id="bestsellers">
+      <div class="section-head reveal"><div><p class="eyebrow">Most loved</p><h2>Objects of Desire</h2></div><div class="carousel-actions"><button id="prevProduct" aria-label="Previous products">←</button><button id="nextProduct" aria-label="Next products">→</button></div></div>
+      <div class="product-rail" id="productRail"></div>
+    </section>
+
+    <section class="gift section-pad">
+      <div class="gift-card reveal">
+        <div class="gift-visual"><div class="gift-box"><span>SAURA</span></div><i></i><i></i><i></i></div>
+        <div class="gift-copy"><p class="eyebrow">The art of giving</p><h2>Wrapped in a<br>little magic.</h2><p>Find a piece for the person who makes ordinary moments feel remarkable.</p><a href="#collection" class="button light">Explore the gift edit <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="why section-pad">
+      <p class="eyebrow reveal">Why SAURA</p><h2 class="reveal">Jewellery should feel personal.</h2>
+      <div class="principles">
+        <article class="reveal"><span>01</span><h3>Expressive by nature</h3><p>Pieces with character, chosen to help you dress for your own point of view.</p></article>
+        <article class="reveal"><span>02</span><h3>Made for the moment</h3><p>From quiet mornings to generous celebrations, a detail that meets you there.</p></article>
+        <article class="reveal"><span>03</span><h3>Thoughtfully selected</h3><p>A focused collection where every silhouette earns its place.</p></article>
+      </div>
+    </section>
+
+    <section class="social section-pad">
+      <div class="section-head reveal"><div><p class="eyebrow">@saura</p><h2>Seen in SAURA</h2></div><a href="#" class="text-link">Follow along <span>↗</span></a></div>
+      <div class="social-grid reveal"><div class="crop crop-1"></div><div class="social-quote"><span>“</span><p>Adornment is a quiet kind of storytelling.</p></div><div class="crop crop-2"></div><div class="crop crop-3"></div></div>
+    </section>
+
+    <section class="newsletter section-pad" id="newsletter">
+      <div><p class="eyebrow">Notes from our world</p><h2>Stay Close to SAURA.</h2><p>New arrivals, styling notes, and small beautiful things—occasionally.</p></div>
+      <form id="newsletterForm"><label class="sr-only" for="email">Email address</label><input id="email" type="email" placeholder="Your email address" required><button aria-label="Subscribe">→</button><small id="newsletterStatus">By subscribing, you agree to our privacy policy.</small></form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><a class="wordmark" href="#top">SAURA</a><p>Every detail tells a story.</p></div>
+    <div class="footer-links"><div><h3>Explore</h3><a href="#collection">Shop</a><a href="#story">About SAURA</a><a href="#bestsellers">Best Sellers</a></div><div><h3>Help</h3><a href="#">Contact</a><a href="#">Shipping &amp; Returns</a><a href="#">Privacy Policy</a></div><div><h3>Follow</h3><a href="#">Instagram ↗</a><a href="#">Facebook ↗</a></div></div>
+    <div class="footer-base"><span>© 2026 SAURA</span><span>Jewellery &amp; objects of affection</span></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="cartTitle"><div class="drawer-head"><div><p class="eyebrow">Your selection</p><h2 id="cartTitle">Shopping Bag</h2></div><button class="drawer-close" aria-label="Close">×</button></div><div class="drawer-body" id="cartItems"></div><div class="drawer-foot" id="cartFooter"></div></aside>
+  <aside class="drawer" id="wishDrawer" aria-hidden="true" aria-labelledby="wishTitle"><div class="drawer-head"><div><p class="eyebrow">Saved for later</p><h2 id="wishTitle">Wishlist</h2></div><button class="drawer-close" aria-label="Close">×</button></div><div class="drawer-body" id="wishItems"></div></aside>
+  <aside class="search-panel" id="searchPanel" aria-hidden="true"><button class="drawer-close" aria-label="Close">×</button><p class="eyebrow">Find your piece</p><form id="searchForm"><label for="searchInput">Search SAURA</label><div><input id="searchInput" type="search" placeholder="Try “jhumka” or “silver”" autocomplete="off"><button aria-label="Search">→</button></div></form><div id="searchResults" class="search-results"></div></aside>
+  <dialog class="product-dialog" id="productDialog"><button class="dialog-close" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="box3d.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
