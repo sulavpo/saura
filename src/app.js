@@ -96,7 +96,10 @@ function clearTryOn(){
 const stages=[['01','The beginning'],['02','A quiet reveal'],['03','First impressions'],['04','Layer by layer'],['05','The full collection']];
 let lastStage=-1;
 let tilt={x:0,y:0},tiltTarget={x:0,y:0};
+let caseOnScreen=true;
+new IntersectionObserver(([e])=>caseOnScreen=e.isIntersecting).observe($('#caseScroll'));
 function updateCase(){
+  if(!caseOnScreen)return requestAnimationFrame(updateCase);
   const el=$('#caseScroll');
   const max=el.offsetHeight-innerHeight;
   const progress=clamp(-el.getBoundingClientRect().top/max);
@@ -236,8 +239,16 @@ $('#overlay').addEventListener('click',()=>closePanels());
 $$('.drawer-close').forEach(b=>b.addEventListener('click',()=>closePanels()));
 $('.dialog-close').addEventListener('click',()=>$('#productDialog').close());
 $('#productDialog').addEventListener('click',e=>{if(e.target===$('#productDialog'))$('#productDialog').close()});
-$('#menuToggle').addEventListener('click',()=>{const open=$('#mainNav').classList.toggle('open');$('#siteHeader').classList.toggle('menu-open',open);$('#menuToggle').setAttribute('aria-expanded',open);document.body.classList.toggle('locked',open)});
-$$('#mainNav a').forEach(a=>a.addEventListener('click',()=>{$('#mainNav').classList.remove('open');$('#siteHeader').classList.remove('menu-open');document.body.classList.remove('locked')}));
+// Mobile: hamburger opens the nav as a side drawer.
+const setMenu=open=>{$('#mainNav').classList.toggle('open',open);$('#siteHeader').classList.toggle('menu-open',open);$('#menuToggle').setAttribute('aria-expanded',open);document.body.classList.toggle('locked',open)};
+$('#menuToggle').addEventListener('click',()=>setMenu(!$('#mainNav').classList.contains('open')));
+$$('#mainNav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+$('#siteHeader').addEventListener('click',e=>{if(e.target===e.currentTarget)setMenu(false)});
+// Desktop: the hero's 5 steps end the page; nav links switch views.
+const desk=matchMedia('(min-width:901px)');
+const showView=id=>{const t=document.getElementById(id),v=t&&t.closest('main>section')?.dataset.page||'top';$$('main>section').forEach(x=>x.classList.toggle('view-on',x.dataset.page===v));document.body.dataset.page=v;return t};
+showView(location.hash.slice(1));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),id=a?.getAttribute('href').slice(1);if(!id||!desk.matches)return;e.preventDefault();const t=showView(id);if(id==='top'||!t)scrollTo({top:0,behavior:'instant'});else t.scrollIntoView({behavior:'instant'});dispatchEvent(new Event('scroll'))});
 $('#motionToggle').addEventListener('click',e=>{state.motion=!state.motion;e.currentTarget.classList.toggle('off',!state.motion);e.currentTarget.setAttribute('aria-pressed',String(!state.motion));$('span',e.currentTarget).textContent=state.motion?'Motion on':'Motion reduced'});
 addEventListener('saura-earring-selected',e=>selectTryOn(e.detail.id,e.detail.variant));
 $('#prevPair').addEventListener('click',()=>window.SauraBox3D?.page(-1));
@@ -254,7 +265,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='checkoutForm'){e.preven
 $('#productRail').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();e.currentTarget.scrollLeft+=e.deltaY}},{passive:false});
 $('#prevProduct').addEventListener('click',()=>$('#productRail').scrollBy({left:-380,behavior:'smooth'}));
 $('#nextProduct').addEventListener('click',()=>$('#productRail').scrollBy({left:380,behavior:'smooth'}));
-addEventListener('scroll',()=>{$('#siteHeader').classList.toggle('compact',scrollY>80);$('#announcement').classList.toggle('hidden',scrollY>24)},{passive:true});
+addEventListener('scroll',()=>{$('#siteHeader').classList.toggle('compact',scrollY>80||desk.matches&&document.body.dataset.page!=='top');$('#announcement').classList.toggle('hidden',scrollY>24)},{passive:true});
 $('#caseStage').addEventListener('pointermove',e=>{if(innerWidth>700&&state.motion){const r=e.currentTarget.getBoundingClientRect();tiltTarget.x=((e.clientX-r.left)/r.width-.5)*6;tiltTarget.y=((e.clientY-r.top)/r.height-.5)*-4}});
 $('#caseStage').addEventListener('pointerleave',()=>tiltTarget={x:0,y:0});
 document.addEventListener('dragstart',e=>{const item=e.target.closest('[data-try]');if(!item)return;e.dataTransfer.setData('application/json',JSON.stringify({id:item.dataset.try,variant:Number(item.dataset.variant)}));e.dataTransfer.effectAllowed='copy';item.classList.add('dragging');$('#modelDrop').classList.add('ready')});
@@ -262,7 +273,7 @@ document.addEventListener('dragend',e=>{e.target.closest('[data-try]')?.classLis
 $('#modelDrop').addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';e.currentTarget.classList.add('over')});
 $('#modelDrop').addEventListener('dragleave',e=>e.currentTarget.classList.remove('over'));
 $('#modelDrop').addEventListener('drop',e=>{e.preventDefault();e.currentTarget.classList.remove('over','ready');try{const data=JSON.parse(e.dataTransfer.getData('application/json'));selectTryOn(data.id,data.variant)}catch{}});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closePanels();if($('#productDialog').open)$('#productDialog').close()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closePanels();setMenu(false);if($('#productDialog').open)$('#productDialog').close()}});
 
 const dismissPreloader=()=>{
   const preloader=$('#sitePreloader');

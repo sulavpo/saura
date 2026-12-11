@@ -14,9 +14,9 @@
   ];
   const CASE_BASE_HEIGHT = 1.06;
   const BOX_REST_Y = -0.59;
-  const SAURA_PLUM = 0x431b39;
-  // Calibrated darker before lighting so the rendered velvet midtone lands on SAURA plum.
-  const SAURA_PLUM_LIT = 0x2d1026;
+  const SAURA_PLUM = 0x4a1922;
+  // Linear-space value: r128 treats hex as linear, so sRGB output lifts it to the maroon of the gift photo.
+  const SAURA_PLUM_LIT = 0x140305;
 
   let renderer;
   let scene;
@@ -208,8 +208,8 @@
   const createMaterials = () => {
     const velvetTexture = makeVelvetTexture();
     materials.velvet = new THREE.MeshStandardMaterial({ color: SAURA_PLUM_LIT, emissive: SAURA_PLUM, emissiveIntensity: 0.065, roughness: 0.9, metalness: 0.01, bumpMap: velvetTexture, bumpScale: 0.008 });
-    materials.darkVelvet = new THREE.MeshStandardMaterial({ color: 0x1d0918, emissive: 0x281021, emissiveIntensity: 0.045, roughness: 0.94, metalness: 0.01, bumpMap: velvetTexture, bumpScale: 0.006 });
-    materials.hinge = new THREE.MeshStandardMaterial({ color: 0x1d0b18, roughness: 0.9, metalness: 0.05 });
+    materials.darkVelvet = new THREE.MeshStandardMaterial({ color: 0x090102, emissive: 0x2c0f14, emissiveIntensity: 0.045, roughness: 0.94, metalness: 0.01, bumpMap: velvetTexture, bumpScale: 0.006 });
+    materials.hinge = new THREE.MeshStandardMaterial({ color: 0x200a0e, roughness: 0.9, metalness: 0.05 });
     materials.cream = new THREE.MeshStandardMaterial({ color: 0xf4eee4, roughness: 0.82, metalness: 0.02 });
     materials.card = new THREE.MeshStandardMaterial({ color: 0xfbf8f3, roughness: 0.65, metalness: 0.02 });
     materials.gold = new THREE.MeshStandardMaterial({ color: 0xe4be73, roughness: 0.28, metalness: 0.85 });
@@ -321,6 +321,10 @@
       snap.position.set(x, caseHeight * 0.62, caseDepth * 0.5 + 0.025);
       outerBase.add(snap);
     });
+    // Logo on the front wall, between the two satin straps.
+    const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.8 * 1024 / 384, 0.8), materials.logo);
+    logo.position.set(0, caseHeight * 0.5, caseDepth * 0.5 + 0.006);
+    outerBase.add(logo);
     boxRoot.add(outerBase);
 
     for (let tierIndex = 0; tierIndex < 4; tierIndex += 1) {
@@ -381,10 +385,6 @@
     const lid = shadowed(new THREE.Mesh(lidGeometry, materials.velvet));
     lid.position.set(0, 0.14, caseDepth * 0.5);
     lidPivot.add(lid);
-    const logo = new THREE.Mesh(new THREE.PlaneGeometry(caseWidth * 0.9, caseDepth * 0.84), materials.logo);
-    logo.rotation.x = -Math.PI / 2;
-    logo.position.set(0, 0.318, caseDepth * 0.5);
-    lidPivot.add(logo);
 
     [-1.35, 1.35].forEach(x => {
       const ribbon = new THREE.Mesh(roundedBox(0.28, caseDepth + 0.05, 0.04, 0.06, 0.012), materials.ribbon);
@@ -484,7 +484,7 @@
     const width = Math.max(1, host.clientWidth);
     const height = Math.max(1, host.clientHeight);
     renderer.setSize(width, height, false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     camera.aspect = width / height;
     camera.fov = window.innerWidth < 650 ? 48 : 40;
     camera.position.set(0, 1.35, window.innerWidth < 650 ? 11.2 : 10.6);
@@ -559,7 +559,7 @@
       const key = new THREE.DirectionalLight(0xfffbf5, 1.2);
       key.position.set(5, 8, 7);
       key.castShadow = true;
-      key.shadow.mapSize.set(2048, 2048);
+      key.shadow.mapSize.set(1024, 1024);
       key.shadow.bias = -0.0004;
       key.shadow.radius = 4;
       key.shadow.camera.left = -7;
@@ -570,7 +570,7 @@
       key.shadow.camera.far = 24;
       key.shadow.camera.updateProjectionMatrix();
       scene.add(key);
-      const fill = new THREE.DirectionalLight(0xece8ff, 0.38);
+      const fill = new THREE.DirectionalLight(0xfde5e7, 0.38);
       fill.position.set(-6, 4, 4);
       scene.add(fill);
       const rim = new THREE.DirectionalLight(0xf6cf86, 0.58);
@@ -597,14 +597,14 @@
       platformGroup = new THREE.Group();
       const platform = new THREE.Mesh(
         new THREE.CylinderGeometry(3.3, 3.38, 0.1, 96),
-        new THREE.MeshPhysicalMaterial({ color: 0x281021, roughness: 0.94, metalness: 0.01, clearcoat: 0.06, clearcoatRoughness: 0.9 })
+        new THREE.MeshPhysicalMaterial({ color: 0x0c0203, roughness: 0.94, metalness: 0.01, clearcoat: 0.06, clearcoatRoughness: 0.9 })
       );
       platform.position.y = 0;
       platform.receiveShadow = true;
       platformGroup.add(platform);
       const skirt = new THREE.Mesh(
         new THREE.CylinderGeometry(3.38, 3.22, 0.22, 96, 1, true),
-        new THREE.MeshStandardMaterial({ color: 0x180914, roughness: 0.98, metalness: 0.01 })
+        new THREE.MeshStandardMaterial({ color: 0x060102, roughness: 0.98, metalness: 0.01 })
       );
       skirt.position.y = -0.16;
       skirt.receiveShadow = true;
@@ -647,7 +647,8 @@
       attachPointerControls();
       resize();
       new ResizeObserver(resize).observe(host);
-      renderer.setAnimationLoop(render);
+      // Render only while the case is on screen; below the hero the GPU rests.
+      new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? render : null)).observe(host);
       document.documentElement.classList.add('webgl-box-ready');
       window.dispatchEvent(new CustomEvent('saura-box-ready'));
     } catch (error) {
