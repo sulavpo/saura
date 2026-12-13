@@ -14,9 +14,9 @@
   ];
   const CASE_BASE_HEIGHT = 1.06;
   const BOX_REST_Y = -0.59;
-  const SAURA_PLUM = 0x4a1922;
+  const SAURA_PLUM = 0x48203f;
   // Linear-space value: r128 treats hex as linear, so sRGB output lifts it to the maroon of the gift photo.
-  const SAURA_PLUM_LIT = 0x140305;
+  const SAURA_PLUM_LIT = 0x12030d;
 
   let renderer;
   let scene;
