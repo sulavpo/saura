@@ -379,10 +379,10 @@ body.is-loading .box3d-stage{opacity:0}
 @media(max-width:600px){.dialog-product-nav{margin-top:1.35rem}.dialog-product-nav button{min-height:44px}.product-media-view{cursor:pointer}}
 
 /* Reference aubergine palette */
-.case-scroll{background:radial-gradient(circle at 62% 48%,#603053 0,#48203f 46%,#2b1026 82%,#180713 100%)}
+.case-scroll{background:#48203f}
 .box-photo-intro{background:radial-gradient(circle at 72% 60%,#603053 0,#48203f 42%,#24101f 76%)}
-.site-preloader{background:radial-gradient(ellipse at 50% 42%,#58304f 0,#48203f 47%,#2b1026 100%)}
-.editorial-landing{background:radial-gradient(circle at 60% 50%,#603053 0,#48203f 48%,#2b1026 100%)}
+.site-preloader{background:#48203f}
+.editorial-landing{background:#48203f}
 .site-header.compact{background:rgba(72,32,63,.92)}
 .gift-visual{background-color:#48203f;background-image:linear-gradient(135deg,rgba(72,32,63,.08),rgba(43,16,38,.26)),url("images/saura-gift-case.jpg")}
-.gift-copy{background:linear-gradient(145deg,#58304f,#2b1026)}
+.gift-copy{background:#48203f}
