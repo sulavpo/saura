@@ -30,8 +30,9 @@ function productCard(p, rail=false){
   const wished=state.wishlist.includes(p.id);
   return `<article class="product-card reveal" data-category="${p.category}" data-id="${p.id}">
     <div class="product-media"><div class="product-photo" style="${imageStyle(p)}"></div><span class="product-badge">${p.label}</span>
+      <button type="button" class="product-media-view" data-view="${p.id}" aria-label="View ${p.name}"></button>
       <button class="wish-button ${wished?'active':''}" data-wish="${p.id}" aria-label="${wished?'Remove from':'Add to'} wishlist">${heart}</button>
-      <button class="quick-add" data-add="${p.id}">Add to bag</button>
+      <button class="quick-add" data-add="${p.id}" data-add-quiet>Add to bag</button>
     </div><div class="product-info"><button data-view="${p.id}">${p.name}</button><span class="product-price placeholder-price">Price TBA</span><p>${categoryName(p.category)}</p></div>
   </article>`;
 }
@@ -211,11 +212,20 @@ function closePanels(unlock=true){
   $$('.drawer,.search-panel').forEach(p=>{p.classList.remove('open');p.setAttribute('aria-hidden','true')});$('#overlay').classList.remove('open');if(unlock)document.body.classList.remove('locked');
 }
 
+let currentProductId='';
 function viewProduct(id){
   closePanels();
   const p=products.find(p=>p.id===id), wished=state.wishlist.includes(id);
-  $('#dialogContent').innerHTML=`<div class="dialog-grid"><div class="dialog-photo" style="${imageStyle(p)}"></div><div class="dialog-copy"><p class="category">${categoryName(p.category)}</p><h2>${p.name}</h2><p class="product-price placeholder-price">Price to be confirmed</p><p class="description">${p.description}</p><div class="dialog-actions"><button class="checkout" data-add="${p.id}">Add to shopping bag</button><button class="wish-button ${wished?'active':''}" data-wish="${p.id}" aria-label="Wishlist">${heart}</button></div></div></div>`;
-  $('#productDialog').showModal();
+  if(!p)return;
+  currentProductId=id;
+  const index=products.indexOf(p);
+  $('#dialogContent').innerHTML=`<div class="dialog-grid"><div class="dialog-photo" style="${imageStyle(p)}"></div><div class="dialog-copy"><p class="category">${categoryName(p.category)}</p><h2>${p.name}</h2><p class="product-price placeholder-price">Price to be confirmed</p><p class="description">${p.description}</p><div class="dialog-actions"><button class="checkout" data-add="${p.id}" data-add-quiet>Add to shopping bag</button><button class="wish-button ${wished?'active':''}" data-wish="${p.id}" aria-label="${wished?'Remove from':'Add to'} wishlist">${heart}</button></div><nav class="dialog-product-nav" aria-label="Browse products"><button type="button" data-product-step="-1" aria-label="Previous product"><span>←</span> Previous</button><small>${index+1} / ${products.length}</small><button type="button" data-product-step="1" aria-label="Next product">Next <span>→</span></button></nav></div></div>`;
+  if(!$('#productDialog').open)$('#productDialog').showModal();
+}
+
+function stepProduct(direction){
+  const index=products.findIndex(p=>p.id===currentProductId);
+  viewProduct(products[(index+direction+products.length)%products.length].id);
 }
 
 let toastTimer;
@@ -224,9 +234,10 @@ function toast(message){const el=$('#toast');el.textContent=message;el.classList
 document.addEventListener('click',e=>{
   const add=e.target.closest('[data-add]'),wish=e.target.closest('[data-wish]'),view=e.target.closest('[data-view]'),open=e.target.closest('[data-open]'),tryItem=e.target.closest('[data-try]');
   if(tryItem)selectTryOn(tryItem.dataset.try,Number(tryItem.dataset.variant));
-  if(add){addToCart(add.dataset.add);if($('#productDialog').open)$('#productDialog').close()}
+  if(add){const quiet=add.hasAttribute('data-add-quiet');addToCart(add.dataset.add,!quiet);if($('#productDialog').open&&!quiet)$('#productDialog').close()}
   if(wish)toggleWish(wish.dataset.wish);
   if(view)viewProduct(view.dataset.view);
+  const productStep=e.target.closest('[data-product-step]');if(productStep)stepProduct(Number(productStep.dataset.productStep));
   if(open)openPanel(open.dataset.open);
   if(e.target.closest('.drawer-close')||e.target.closest('[data-close]')||e.target===$('#overlay'))closePanels();
   const qty=e.target.closest('[data-qty]');if(qty){const id=qty.dataset.qty;state.cart[id]=Math.max(0,(state.cart[id]||0)+Number(qty.dataset.delta));if(!state.cart[id])delete state.cart[id];persist();renderCart()}
@@ -277,7 +288,10 @@ document.addEventListener('dragend',e=>{e.target.closest('[data-try]')?.classLis
 $('#modelDrop').addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';e.currentTarget.classList.add('over')});
 $('#modelDrop').addEventListener('dragleave',e=>e.currentTarget.classList.remove('over'));
 $('#modelDrop').addEventListener('drop',e=>{e.preventDefault();e.currentTarget.classList.remove('over','ready');try{const data=JSON.parse(e.dataTransfer.getData('application/json'));selectTryOn(data.id,data.variant)}catch{}});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closePanels();setMenu(false);if($('#productDialog').open)$('#productDialog').close()}});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closePanels();setMenu(false);if($('#productDialog').open)$('#productDialog').close()}
+  if($('#productDialog').open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();stepProduct(e.key==='ArrowLeft'?-1:1)}
+});
 
 const dismissPreloader=()=>{
   const preloader=$('#sitePreloader');
