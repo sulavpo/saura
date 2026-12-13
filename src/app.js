@@ -296,6 +296,7 @@ addEventListener('keydown',e=>{
 const dismissPreloader=()=>{
   const preloader=$('#sitePreloader');
   if(!preloader||preloader.classList.contains('leaving'))return;
+  clearTimeout(window.sauraLoaderFallback);
   window.SauraBox3D?.startIntro();
   preloader.classList.add('leaving');
   document.body.classList.remove('is-loading');
@@ -313,7 +314,7 @@ const preload=(()=>{
   addEventListener('saura-box-ready',()=>parts.box=1,{once:true});
   if(document.documentElement.classList.contains('webgl-box-ready'))parts.box=1;
   addEventListener('load',()=>parts.load=1,{once:true});
-  setTimeout(()=>{parts.box=1;parts.imgs=1;parts.fonts=1;parts.load=1},9000); // never trap the visitor
+  setTimeout(()=>{parts.box=1;parts.imgs=1;parts.fonts=1;parts.load=1},4200); // never trap the visitor
   const notes=['Preparing your private viewing','Unfolding the velvet','Polishing the silver','Ready'];
   const frame=now=>{
     const target=(now-start<1400)?Math.min(total(),(now-start)/1400):total();

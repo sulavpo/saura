@@ -174,7 +174,17 @@
   <aside class="search-panel" id="searchPanel" aria-hidden="true"><button class="drawer-close" aria-label="Close">×</button><p class="eyebrow">Find your piece</p><form id="searchForm"><label for="searchInput">Search SAURA</label><div><input id="searchInput" type="search" placeholder="Try “jhumka” or “silver”" autocomplete="off"><button aria-label="Search">→</button></div></form><div id="searchResults" class="search-results"></div></aside>
   <dialog class="product-dialog" id="productDialog"><button class="dialog-close" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    window.sauraLoaderFallback = setTimeout(function () {
+      var loader = document.getElementById('sitePreloader');
+      if (!loader) return;
+      loader.classList.add('leaving');
+      document.body.classList.remove('is-loading');
+      if (window.SauraBox3D && window.SauraBox3D.startIntro) window.SauraBox3D.startIntro();
+      setTimeout(function () { loader.remove(); }, 1300);
+    }, 5000);
+  </script>
+  <script defer src="vendor/three.min.js"></script>
   <script defer src="box3d.js"></script>
   <script type="module" src="app.js"></script>
 </body>
